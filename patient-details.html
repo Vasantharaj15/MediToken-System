@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MediToken</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --gray: #64748b;
+            --dark-gray: #334155;
+            --shadow: 0 20px 25px -5px rgba(0, 0,0, 0.1), 0 10px 10px -5px rgba(0, 0,0, 0.04);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0,0, 0.25);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #e0f2fe;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        .emoji:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .emoji:nth-child(2) { top: 20%; left: 80%; animation-delay: 2s; }
+        .emoji:nth-child(3) { top: 30%; left: 20%; animation-delay: 4s; }
+        .emoji:nth-child(4) { top: 40%; left: 70%; animation-delay: 6s; }
+        .emoji:nth-child(5) { top: 50%; left: 30%; animation-delay: 8s; }
+        .emoji:nth-child(6) { top: 60%; left: 90%; animation-delay: 10s; }
+        .emoji:nth-child(7) { top: 70%; left: 40%; animation-delay: 12s; }
+        .emoji:nth-child(8) { top: 80%; left: 60%; animation-delay: 14s; }
+        .emoji:nth-child(9) { top: 15%; left: 50%; animation-delay: 16s; }
+        .emoji:nth-child(10) { top: 85%; left: 15%; animation-delay: 18s; }
+        .emoji:nth-child(11) { top: 25%; left: 45%; animation-delay: 3s; }
+        .emoji:nth-child(12) { top: 55%; left: 75%; animation-delay: 9s; }
+        .emoji:nth-child(13) { top: 35%; left: 65%; animation-delay: 15s; }
+        .emoji:nth-child(14) { top: 65%; left: 25%; animation-delay: 5s; }
+        .emoji:nth-child(15) { top: 45%; left: 85%; animation-delay: 7s; }
+        .emoji:nth-child(16) { top: 75%; left: 35%; animation-delay: 11s; }
+        .emoji:nth-child(17) { top: 5%; left: 75%; animation-delay: 13s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0px) rotate(180deg); }
+            75% { transform: translateY(20px) rotate(270deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            margin-right: 10px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: zoom 3s ease-in-out infinite;
+        }
+
+        @keyframes zoom {
+            0%, 100% { transform: scale(0.7); }
+            50% { transform: scale(1.5); }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* Form Section */
+        .form-section {
+            padding: 140px 0 40px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-subtitle {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: var(--dark-gray);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: none;
+            color: var(--dark-gray);
+            border: 1px solid var(--dark-gray);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: none;
+            box-shadow: none;
+            color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 2rem;
+            }
+
+            .form-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Social Section */
+        .social-section {
+            padding: 60px 0 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .social-title {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Token Display Section */
+        .token-display-section {
+            padding: 60px 0 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .token-box {
+            background: none;
+            border-radius: 0;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: none;
+            transition: all 0.3s ease;
+            border: 1px solid var(--dark-gray);
+        }
+
+        .token-box:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .token-box i {
+            font-size: 2rem;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .token-box h3 {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .token-box p {
+            color: var(--dark-gray);
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 80px;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            box-shadow: none;
+            transition: all 0.3s ease;
+            cursor: default;
+            padding: 10px 5px;
+            border: 1px solid var(--dark-gray);
+        }
+
+        .social-icon:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .social-icon img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .social-icon span {
+            font-size: 0.75rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .print-sheet {
+            display: none;
+        }
+
+        .print-sheet-card {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 2rem;
+            border: 2px solid var(--primary-blue);
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            color: var(--dark-gray);
+        }
+
+        .print-sheet-card h1 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .print-sheet-card hr {
+            border: none;
+            border-top: 1px solid rgba(30,58,138,0.15);
+            margin: 1rem 0;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printSheet, #printSheet * {
+                visibility: visible;
+            }
+            #printSheet {
+                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .social-icons {
+                gap: 1.5rem;
+            }
+            
+            .social-icon {
+                width: 50px;
+                height: 70px;
+            }
+            
+            .social-icon img {
+                width: 26px;
+                height: 26px;
+            }
+
+            .social-icon span {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="emoji">❤️</div>
+        <div class="emoji">🩺</div>
+        <div class="emoji">💊</div>
+        <div class="emoji">🏥</div>
+        <div class="emoji">🩸</div>
+        <div class="emoji">🧠</div>
+        <div class="emoji">🦷</div>
+        <div class="emoji">👨‍⚕️</div>
+        <div class="emoji">👩‍⚕️</div>
+        <div class="emoji">🩹</div>
+        <div class="emoji">💉</div>
+        <div class="emoji">✂️</div>
+        <div class="emoji">🖊️</div>
+        <div class="emoji">⚕️</div>
+        <div class="emoji">🫘</div>
+        <div class="emoji">👶</div>
+        <div class="emoji">🦴</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-stethoscope"></i>
+                MediToken
+            </a>
+        </nav>
+    </header>
+
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="form-container">
+                <h1 class="form-title">Patient Details</h1>
+                <p class="form-subtitle">Please fill in your information to get started</p>
+                
+                <!-- Token Display -->
+                <div id="tokenDisplay" style="display: none; text-align: center; margin-bottom: 1.5rem; padding: 1.5rem; background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue)); color: white; border-radius: 15px;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Your Token</h2>
+                    <div id="tokenNumber" style="font-size: 4rem; font-weight: 700; text-shadow: 0 4px 8px rgba(0,0,0,0.3);"></div>
+                    <p id="tokenMessage">Token generated successfully. Click <strong>Print Token</strong> to get your copy.</p>
+                    <button type="button" id="printToken" class="control-btn btn-primary" style="margin-top: 1rem; padding: 10px 30px;">Print Token</button>
+                </div>
+
+                <div id="printSheet" class="print-sheet" style="display: none;">
+                    <div class="print-sheet-card">
+                        <h1>MediToken</h1>
+                        <p><strong>Contact Us:</strong> +91 98435 93154</p>
+                        <p><strong>Address:</strong> 123 Medical Street, Health City, HC 12345</p>
+                        <hr>
+                        <p><strong>Name:</strong> <span id="printName"></span></p>
+                        <p><strong>Age:</strong> <span id="printAge"></span></p>
+                        <p><strong>Token:</strong> <span id="printTokenNumber"></span></p>
+                    </div>
+                </div>
+
+                <form id="patientForm">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" name="age" min="0" max="120" required placeholder="Enter your age">
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth *</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg) *</label>
+                            <input type="number" id="weight" name="weight" step="0.1" min="0" required placeholder="Enter your weight">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email ID *</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea id="address" name="address" rows="3" required placeholder="Enter your full address"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctor">Select Doctor *</label>
+                        <select id="doctor" name="doctor" required>
+                            <option value="">Choose a Doctor</option>
+                            <option value="Dr. Mathivanan">Dr. Mathivanan (General Physician)</option>
+                            <option value="Dr. Sanjjay">Dr. Sanjjay (Cardiology)</option>
+                            <option value="Dr. Vasantharaj">Dr. Vasantharaj (Neurology)</option>
+                            <option value="Dr. Mani">Dr. Mani (Nephrology)</option>
+                            <option value="Dr. Sabari">Dr. Sabari (Orthopedic)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bodyCondition">Body Condition / Disease Name *</label>
+                        <textarea id="bodyCondition" name="bodyCondition" rows="3" required placeholder="Enter disease name or body condition (e.g., Fever, Headache, Chest Pain, etc.)"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus"></i> Generate My Token
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Token Display Section -->
+<section id="tokenDetailsSection" class="token-display-section" style="display: none;">
+                    <div class="container">
+                        <h2 class="form-title">Your Token Details</h2>
+                        <div class="token-grid">
+                            <div class="token-box">
+                                <i class="fas fa-ticket-alt"></i>
+                                <h3>Token Number</h3>
+                                <p id="tokenNumberDetails"></p>
+                            </div>
+                            <div class="token-box">
+                                <i class="fas fa-user-md"></i>
+                                <h3>Doctor Name</h3>
+                                <p id="doctorNameDetails"></p>
+                            </div>
+                            <div class="token-box">
+                                <i class="fas fa-user"></i>
+                                <h3>Patient Name</h3>
+                                <p id="patientNameDetails"></p>
+                            </div>
+                            <div class="token-box">
+                                <i class="fas fa-birthday-cake"></i>
+                                <h3>Age</h3>
+                                <p id="patientAgeDetails"></p>
+                            </div>
+                            <div class="token-box">
+                                <i class="fas fa-venus-mars"></i>
+                                <h3>Gender</h3>
+                                <p id="patientGenderDetails"></p>
+                            </div>
+                            <div class="token-box">
+                                <i class="fas fa-stethoscope"></i>
+                                <h3>Specialty</h3>
+                                <p id="doctorSpecialtyDetails"></p>
+                            </div>
+                        </div>
+
+                        <!-- QR Code Section -->
+                        <div class="qr-section" style="text-align: center; margin-top: 2rem; padding: 2rem; background: var(--light-gray); border-radius: 15px;">
+                            <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><i class="fas fa-qrcode"></i> Your QR Code</h3>
+                            <div id="patientQR" style="display: inline-block; background: white; padding: 1rem; border-radius: 10px; border: 2px solid var(--primary-blue);"></div>
+                            <p style="margin-top: 1rem; color: var(--gray);">Scan this QR code at the clinic entrance for quick check-in</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+    <script>
+        // Token counter
+        function getNextToken() {
+            let counter = parseInt(localStorage.getItem('tokenCounter') || '0') + 1;
+            localStorage.setItem('tokenCounter', counter);
+            return `T-${counter.toString().padStart(3, '0')}`;
+        }
+
+        function resetDailyPatients() {
+            const today = new Date().toISOString().split('T')[0];
+            const storedDay = localStorage.getItem('tokenDay');
+            if (storedDay !== today) {
+                localStorage.setItem('tokenDay', today);
+                localStorage.setItem('patientsList', JSON.stringify([]));
+                localStorage.setItem('tokenCounter', '0');
+                localStorage.removeItem('lastCallTimestamp');
+            }
+        }
+
+        // Doctor mapping
+        const doctors = [
+            {name: 'Dr. Mathivanan', specialty: 'General Physician', icon: 'fa-user-md', room: '1'},
+            {name: 'Dr. Sanjjay', specialty: 'Cardiology', icon: 'fa-heartbeat', room: '2'},
+            {name: 'Dr. Vasantharaj', specialty: 'Neurology', icon: 'fa-brain', room: '3'},
+            {name: 'Dr. Mani', specialty: 'Nephrology', icon: 'fa-pills', room: '4'},
+            {name: 'Dr. Sabari', specialty: 'Orthopedic', icon: 'fa-bone', room: '5'},
+            {name: 'Dr. Jennifer Lee', specialty: 'Pediatrics', icon: 'fa-child', room: '6'}
+        ];
+
+        // Generate QR Code for patient
+        function generatePatientQR(data, doctor) {
+            const qrData = JSON.stringify({
+                token: data.token,
+                name: data.name,
+                doctor: doctor.name,
+                specialty: doctor.specialty,
+                timestamp: new Date().toISOString()
+            });
+
+            const qrContainer = document.getElementById('patientQR');
+            qrContainer.innerHTML = '';
+
+            QRCode.toCanvas(qrContainer, qrData, {
+                width: 150,
+                height: 150,
+                color: {
+                    dark: '#1e3a8a',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) console.error('QR Code generation failed:', error);
+            });
+        }
+
+        // Show token notification
+        function showTokenNotification(token) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #10b981, #059669);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                font-size: 14px;
+                font-weight: 600;
+                z-index: 9999;
+                animation: slideIn 0.3s ease-out;
+                font-family: 'Poppins', sans-serif;
+            `;
+            notification.textContent = `Token generated successfully`;
+            document.body.appendChild(notification);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Update token display
+        function showToken(data, doctor) {
+            document.getElementById('tokenNumber').textContent = data.token;
+            document.getElementById('doctorName').textContent = doctor.name;
+            document.getElementById('patientName').textContent = data.name;
+            document.getElementById('patientAge').textContent = data.age;
+            document.getElementById('patientGender').textContent = data.gender;
+            document.getElementById('doctorSpecialty').textContent = doctor.specialty;
+
+            document.getElementById('tokenNumberDetails').textContent = data.token;
+            document.getElementById('doctorNameDetails').textContent = doctor.name;
+            document.getElementById('patientNameDetails').textContent = data.name;
+            document.getElementById('patientAgeDetails').textContent = data.age;
+            document.getElementById('patientGenderDetails').textContent = data.gender;
+            document.getElementById('doctorSpecialtyDetails').textContent = doctor.specialty;
+
+            // Generate QR Code
+            generatePatientQR(data, doctor);
+
+            document.getElementById('tokenDisplay').style.display = 'block';
+            document.getElementById('tokenDetailsSection').style.display = 'block';
+            updatePrintSheet(data);
+        }
+
+        // Check for existing token on load
+        window.addEventListener('load', function() {
+            resetDailyPatients();
+            const stored = localStorage.getItem('patientDetails');
+            if (stored) {
+                const data = JSON.parse(stored);
+                const doctorData = data.doctor || doctors.find(doc => doc.name === data.doctorName) || {
+                    name: data.doctorName || 'Unknown Doctor',
+                    specialty: 'General Physician',
+                    room: '-'
+                };
+                showToken(data, doctorData);
+            }
+        });
+
+        document.getElementById('patientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get selected doctor name
+            const selectedDoctorName = document.getElementById('doctor').value;
+            let selectedDoctor = doctors.find(doc => doc.name === selectedDoctorName);
+            if (!selectedDoctor) {
+                selectedDoctor = {
+                    name: selectedDoctorName || 'Unknown Doctor',
+                    specialty: 'General Physician',
+                    room: '-'
+                };
+            }
+            
+            // Get form data
+            const formData = {
+                token: getNextToken(),
+                name: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                gender: document.getElementById('gender').value,
+                dob: document.getElementById('dob').value,
+                weight: document.getElementById('weight').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                bodyCondition: document.getElementById('bodyCondition').value,
+                doctor: selectedDoctor,
+                doctorName: selectedDoctorName,
+                status: 'waiting',
+                timestamp: new Date().toISOString()
+            };
+
+            // Store latest patient and list
+            localStorage.setItem('patientDetails', JSON.stringify(formData));
+            
+            const patients = JSON.parse(localStorage.getItem('patientsList') || '[]');
+            patients.push(formData);
+            if (patients.length > 50) {
+                patients.shift();
+            }
+            localStorage.setItem('patientsList', JSON.stringify(patients));
+
+            // Show token
+            showToken(formData, selectedDoctor);
+            
+            // Scroll to token
+            document.getElementById('tokenDisplay').scrollIntoView({ behavior: 'smooth' });
+
+            // Show token generation notification
+            showTokenNotification(formData.token);
+
+            // Auto-print after 2 seconds
+            setTimeout(() => {
+                document.getElementById('printToken').click();
+            }, 2000);
+            
+            // Reset form
+            this.reset();
+        });
+
+        function updatePrintSheet(data) {
+            document.getElementById('printName').textContent = data.name;
+            document.getElementById('printAge').textContent = data.age;
+            document.getElementById('printTokenNumber').textContent = data.token;
+        }
+
+        // Print token
+        document.getElementById('printToken')?.addEventListener('click', function() {
+            const data = JSON.parse(localStorage.getItem('patientDetails') || 'null');
+            if (!data) {
+                alert('No token available to print.');
+                return;
+            }
+            updatePrintSheet(data);
+            document.getElementById('printSheet').style.display = 'block';
+            window.print();
+            document.getElementById('printSheet').style.display = 'none';
+        });
+
+    </script>
+
+
+</body>
+</html>

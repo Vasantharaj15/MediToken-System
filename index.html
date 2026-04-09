@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MediToken 🩺</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --gray: #64748b;
+            --dark-gray: #334155;
+            --shadow: 0 20px 25px -5px rgba(0, 0,0, 0.1), 0 10px 10px -5px rgba(0, 0,0, 0.04);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0,0, 0.25);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #e0f2fe; /* Light blue background */
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        .emoji:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .emoji:nth-child(2) { top: 20%; left: 80%; animation-delay: 2s; }
+        .emoji:nth-child(3) { top: 30%; left: 20%; animation-delay: 4s; }
+        .emoji:nth-child(4) { top: 40%; left: 70%; animation-delay: 6s; }
+        .emoji:nth-child(5) { top: 50%; left: 30%; animation-delay: 8s; }
+        .emoji:nth-child(6) { top: 60%; left: 90%; animation-delay: 10s; }
+        .emoji:nth-child(7) { top: 70%; left: 40%; animation-delay: 12s; }
+        .emoji:nth-child(8) { top: 80%; left: 60%; animation-delay: 14s; }
+        .emoji:nth-child(9) { top: 15%; left: 50%; animation-delay: 16s; }
+        .emoji:nth-child(10) { top: 85%; left: 15%; animation-delay: 18s; }
+        .emoji:nth-child(11) { top: 25%; left: 45%; animation-delay: 3s; }
+        .emoji:nth-child(12) { top: 55%; left: 75%; animation-delay: 9s; }
+        .emoji:nth-child(13) { top: 35%; left: 65%; animation-delay: 15s; }
+        .emoji:nth-child(14) { top: 65%; left: 25%; animation-delay: 5s; }
+        .emoji:nth-child(15) { top: 45%; left: 85%; animation-delay: 7s; }
+        .emoji:nth-child(16) { top: 75%; left: 35%; animation-delay: 11s; }
+        .emoji:nth-child(17) { top: 5%; left: 75%; animation-delay: 13s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0px) rotate(180deg); }
+            75% { transform: translateY(20px) rotate(270deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2.2rem;
+            margin-right: 10px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: zoom 3s ease-in-out infinite;
+        }
+
+        @keyframes zoom {
+            0%, 100% { transform: scale(0.7); }
+            50% { transform: scale(1.5); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links li {
+            display: inline-flex;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            background: none;
+            padding: 0;
+            width: auto;
+            text-align: center;
+            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links a i {
+            margin-right: 0.5rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            bottom: -5px;
+            left: 0;
+            background: none;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 0;
+        }
+
+        .hamburger {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .nav-links.active {
+            display: flex;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            flex-direction: column;
+            padding: 1rem;
+            border-radius: 10px;
+            gap: 1rem;
+            z-index: 1000;
+            width: 200px;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                left: 10px;
+            }
+            .nav-links {
+                display: flex;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                z-index: 1000;
+            }
+            .nav-links.active {
+                transform: translateX(0);
+            }
+            .nav-links.active a i {
+                display: none;
+            }
+            .nav-links.active a {
+                justify-content: center;
+            }
+            .nav-links li {
+                margin: 1rem 0;
+            }
+        }
+
+        /* Login Form */
+        .login-container {
+            position: relative;
+        }
+
+        .login-btn {
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .login-modal.active {
+            display: flex;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-box h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .login-box .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .login-box label {
+            display: block;
+            color: var(--dark-gray);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 40px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary-blue);
+        }
+
+        .login-box .btn-login {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .login-box .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .login-box .btn-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+            transition: color 0.3s ease;
+        }
+
+        .login-box .btn-close:hover {
+            color: var(--primary-blue);
+        }
+
+        .doctor-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .doctor-modal.active {
+            display: flex;
+        }
+
+        .doctor-box {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 95%;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .doctor-box h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .doctor-box .doctor-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .doctor-item {
+            border: 1px solid rgba(30, 58, 138, 0.15);
+            border-radius: 14px;
+            padding: 1rem;
+            background: #f8fafc;
+        }
+
+        .doctor-item h3 {
+            margin-bottom: 0.4rem;
+            color: var(--dark-gray);
+        }
+
+        .doctor-item p {
+            margin: 0.25rem 0;
+            color: var(--gray);
+        }
+
+        .doctor-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+
+        .doctor-close:hover {
+            color: var(--primary-blue);
+        }
+
+        .doctor-box {
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .login-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: #e2e8f0;
+            color: var(--dark-gray);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .form-active {
+            display: block !important;
+        }
+
+        /* Doctors Section */
+        .doctors-section {
+            padding: 80px 0;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .doctor-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .doctor-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center center;
+            margin: 0 auto 1rem;
+            border: 4px solid var(--primary-blue);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .doctor-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .doctor-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .doctor-specialty {
+            color: var(--secondary-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .doctor-qualifications {
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .doctor-room {
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Patient List Modal */
+        .patient-list-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .patient-list-modal.active {
+            display: flex;
+        }
+
+        .patient-list-box {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 900px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .patient-list-box h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .patient-list-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .patient-list-box .btn-close {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .patient-list-box .btn-close:hover {
+            background: #dc2626;
+        }
+
+        .patient-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1rem;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .patient-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .patient-name {
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .patient-token {
+            background: var(--secondary-blue);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .patient-details {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            text-align: center;
+            color: var(--dark-gray);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(45deg, var(--secondary-blue), var(--primary-blue));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 30px 60px -12px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 60px 0;
+            margin: 40px 0;
+            border-radius: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--dark-gray);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--accent-green), #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Token Dashboard */
+        .dashboard {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            max-width: 420px;
+            margin: 0 auto 30px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary-blue);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-box {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-box h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary-blue);
+            font-size: 1.05rem;
+        }
+
+        .contact-box p {
+            margin-bottom: 0.4rem;
+            color: var(--dark-gray);
+        }
+
+        .contact-box a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-box a:hover {
+            color: var(--primary-blue);
+        }
+
+        .contact-card p {
+            color: var(--dark-gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-card a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .social-links {
+            margin-top: 0.75rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0.5rem 0.75rem;
+            background: rgba(59, 130, 246, 0.08);
+            border-radius: 14px;
+            min-width: 96px;
+        }
+
+        .social-item img {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 0.5rem;
+        }
+
+        .social-item span {
+            display: block;
+            color: var(--secondary-blue);
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .social-item:hover span {
+            color: var(--primary-blue);
+        }
+        
+
+        @media (max-width: 768px) {
+            .social-links {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .token-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .token-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+        }
+
+        .token-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .token-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .token-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status.waiting {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status.calling {
+            background: #dbeafe;
+            color: var(--primary-blue);
+        }
+
+        .status.completed {
+            background: #d1fae5;
+            color: var(--accent-green);
+        }
+
+        .patient-info h4 {
+            color: var(--dark-gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .specialty-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0;
+            border-radius: 0;
+            background: none;
+            color: var(--dark-gray);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            box-shadow: none;
+        }
+
+        .specialty-box i {
+            font-size: 1rem;
+        }
+
+        .patient-details {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, var(--accent-green), #059669);
+            color: white;
+            border: none;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, var(--accent-red), #dc2626);
+            color: white;
+            border: none;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .call-info {
+            width: 100%;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 60px 0;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .about-clinic h3, .about-doctors h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-clinic p, .about-doctors p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .about-doctors ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-doctors li {
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .about-doctors li::before {
+            content: '•';
+            color: var(--primary-blue);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .token-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot-btn {
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .chatbot-modal {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+        }
+
+        .chatbot-modal.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(45deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 1rem;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 12px;
+            max-width: 80%;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .bot-message {
+            background: white;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            align-self: flex-start;
+        }
+
+        .user-message {
+            background: var(--primary-blue);
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .message i {
+            color: var(--primary-blue);
+            margin-top: 0.2rem;
+        }
+
+        .user-message i {
+            color: white;
+        }
+
+        .chatbot-input {
+            padding: 1rem;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .chatbot-input button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .chatbot-input button:hover {
+            background: var(--secondary-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="emoji">❤️</div>
+        <div class="emoji">🩺</div>
+        <div class="emoji">💊</div>
+        <div class="emoji">🏥</div>
+        <div class="emoji">🩸</div>
+        <div class="emoji">🧠</div>
+        <div class="emoji">🦷</div>
+        <div class="emoji">👨‍⚕️</div>
+        <div class="emoji">👩‍⚕️</div>
+        <div class="emoji">🩹</div>
+        <div class="emoji">💉</div>
+        <div class="emoji">✂️</div>
+        <div class="emoji">🖊️</div>
+        <div class="emoji">⚕️</div>
+        <div class="emoji">🫘</div>
+        <div class="emoji">👶</div>
+        <div class="emoji">🦴</div>
+    </div>
+    <!-- Header -->
+    <header class="header">
+        <button class="hamburger">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav class="nav container">
+            <a href="#" class="logo">
+                <i class="fas fa-stethoscope"></i>
+                MediToken
+            </a>
+            <ul class="nav-links">
+                <li><a class="nav-button" href="#hero"><i class="fas fa-home"></i> Home</a></li>
+                <li><a class="nav-button" href="#dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a class="nav-button" href="patient-details.html"><i class="fas fa-ticket-alt"></i> Tokens</a></li>
+                <li><a class="nav-button" href="#doctors" id="doctorBtn"><i class="fas fa-user-md"></i> Doctors</a></li>
+                <li><a class="nav-button" href="#about"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a class="nav-button" href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li>
+                    <div class="login-container">
+                        <button class="login-btn" id="openLoginBtn">
+                            <i class="fas fa-user"></i> Login
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <button class="btn-close" id="closeLoginBtn">&times;</button>
+            <h2><i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i>Login / Register</h2>
+            <div class="login-tabs">
+                <button class="tab-btn active" id="loginTab">Login</button>
+                <button class="tab-btn" id="registerTab">Register</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="form-active">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <i class="fas fa-eye toggle-password" data-target="loginPassword"></i>
+                    </div>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-lock-open"></i> Login
+                </button>
+            </form>
+            
+            <!-- Register Form -->
+            <form id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="registerPassword" placeholder="Create a password" required>
+                        <i class="fas fa-eye toggle-password" data-target="registerPassword"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Phone Number</label>
+                    <input type="tel" id="registerPhone" placeholder="Enter your phone number" required>
+                </div>
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 1rem; color: var(--gray); font-size: 0.85rem;">
+                Demo: Login with any email/password or register a new account
+            </p>
+        </div>
+    </div>
+
+    <!-- Doctor Modal -->
+    <div class="doctor-modal" id="doctorModal">
+        <div class="doctor-box">
+            <button class="doctor-close" id="closeDoctorBtn">&times;</button>
+            <h2><i class="fas fa-user-md" style="margin-right: 0.5rem;"></i>Doctors</h2>
+            <div class="doctor-list" id="doctorListContainer">
+                <div class="doctor-item">
+                    <h3>Dr. Mathivanan</h3>
+                    <p>General Physician</p>
+                    <p>MBBS, MD (General Medicine)</p>
+                </div>
+                <div class="doctor-item">
+                    <h3>Dr. Sanjjay</h3>
+                    <p>Cardiology</p>
+                    <p>MBBS, MD (Cardiology), DM (Cardiology)</p>
+                </div>
+                <div class="doctor-item">
+                    <h3>Dr. Vasantharaj</h3>
+                    <p>Neurology</p>
+                    <p>MBBS, MD (Neurology), DM (Neurology)</p>
+                </div>
+                <div class="doctor-item">
+                    <h3>Dr. Mani</h3>
+                    <p>Nephrology</p>
+                    <p>MBBS, MD (Nephrology), DM (Nephrology)</p>
+                </div>
+                <div class="doctor-item">
+                    <h3>Dr. Sabari</h3>
+                    <p>Orthopedic</p>
+                    <p>MBBS, MS (Orthopedics), MCh (Orthopedics)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient List Modal -->
+    <div class="patient-list-modal" id="patientListModal">
+        <div class="patient-list-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2><i class="fas fa-users" style="margin-right: 0.5rem;"></i>All Patients</h2>
+                <button class="btn-close" id="closePatientListBtn">&times;</button>
+            </div>
+            <div class="patient-list-container" id="patientListContainer">
+                <!-- Patient list will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1 class="animate">Clinical Token Management</h1>
+            <p class="animate">Streamline patient flow with our modern token system. Professional medical interface designed for doctors and clinics.</p>
+            <a href="patient-details.html" class="cta-button animate">Start Managing Tokens</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="todayTokens">150</div>
+                    <div>Today's Tokens</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10 min</div>
+                    <div>Average Wait Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="patientsServed">0</div>
+                    <div>Patients Served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">9.4</div>
+                    <div>Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">Live Token Dashboard</h2>
+            
+            <div class="token-grid" id="tokenGrid">
+                <!-- Dynamic tokens loaded here -->
+            </div>
+
+            <div class="controls">
+                <button id="newTokenBtn" class="control-btn btn-primary">
+                    <i class="fas fa-plus"></i> New Token
+                </button>
+                <button id="callNextBtn" class="control-btn btn-success">
+                    <i class="fas fa-play"></i> Call Next
+                </button>
+                <button id="patientListBtn" class="control-btn btn-danger">
+                    <i class="fas fa-stop"></i> Patient list
+                </button>
+                <button id="dashboardPrintBtn" class="control-btn btn-primary">
+                    <i class="fas fa-print"></i> Print Token
+                </button>
+            </div>
+            <div id="nextCallInfo" class="call-info">Next call available now.</div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 3rem; font-size: 1.05rem;">
+                If you need support or have questions about MediToken, reach out to us and our team will respond promptly.
+            </p>
+            
+            <div class="contact-info">
+                <div class="contact-box">
+                    <h3><i class="fas fa-phone" style="margin-right: 0.5rem;"></i>Phone</h3>
+                    <p><a href="tel:+919843593154">+91 98435 93154</a></p>
+                </div>
+                <div class="contact-box">
+                    <h3><i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>Email</h3>
+                    <p><a href="mailto:support@meditoken.com">support@meditoken.com</a></p>
+                </div>
+                <div class="contact-box">
+                    <h3><i class="fas fa-map-marker-alt" style="margin-right: 0.5rem;"></i>Address</h3>
+                    <p>123 Medical Street</p>
+                    <p>Health City, HC 12345</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="font-weight: 600; color: var(--primary-blue); margin-bottom: 1.5rem; font-size: 1.1rem;">Follow us on social media:</p>
+                <div class="social-links" style="justify-content: center;">
+                    <div class="social-item">
+                        <img src="https://img.icons8.com/color/48/000000/whatsapp.png" alt="WhatsApp">
+                        <span>WhatsApp</span>
+                    </div>
+                    <div class="social-item" onclick="window.open('https://www.instagram.com/vasanth._.py._.15/', '_blank')">
+                        <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram">
+                        <span>Instagram</span>
+                    </div>
+                    <div class="social-item">
+                        <img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook">
+                        <span>Facebook</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section" id="doctors">
+        <div class="container">
+            <h2 class="section-title">Our Doctors</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card" onclick="showDoctorModal('Dr. Mathivanan', 'General Physician', 'MBBS, MD (General Medicine)', 'dr.mathivanan.jpeg')">
+                    <img src="dr.mathivanan.jpeg" alt="Dr. Mathivanan" class="doctor-image" onerror="this.src='https://via.placeholder.com/300x200?text=Dr.+Mathivanan'">
+                    <div class="doctor-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Mathivanan</h3>
+                    <p class="doctor-specialty">General Physician</p>
+                    <p class="doctor-qualifications">MBBS, MD (General Medicine)</p>
+                    <p class="doctor-room">Room 1</p>
+                </div>
+                <div class="doctor-card" onclick="showDoctorModal('Dr. Sanjjay', 'Cardiology', 'MBBS, MD (Cardiology), DM (Cardiology)', 'dr. sanjjay.jpeg')">
+                    <img src="dr. sanjjay.jpeg" alt="Dr. Sanjjay" class="doctor-image" onerror="this.src='https://via.placeholder.com/300x200?text=Dr.+Sanjjay'">
+                    <div class="doctor-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Dr. Sanjjay</h3>
+                    <p class="doctor-specialty">Cardiology</p>
+                    <p class="doctor-qualifications">MBBS, MD (Cardiology), DM (Cardiology)</p>
+                    <p class="doctor-room">Room 2</p>
+                </div>
+                <div class="doctor-card" onclick="showDoctorModal('Dr. Vasantharaj', 'Neurology', 'MBBS, MD (Neurology), DM (Neurology)', 'dr.vasantharaj.jpeg')">
+                    <img src="dr.vasantharaj.jpeg" alt="Dr. Vasantharaj" class="doctor-image" onerror="this.src='https://via.placeholder.com/300x200?text=Dr.+Vasantharaj'">
+                    <div class="doctor-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Dr. Vasantharaj</h3>
+                    <p class="doctor-specialty">Neurology</p>
+                    <p class="doctor-qualifications">MBBS, MD (Neurology), DM (Neurology)</p>
+                    <p class="doctor-room">Room 3</p>
+                </div>
+                <div class="doctor-card" onclick="showDoctorModal('Dr. Mani', 'Nephrology', 'MBBS, MD (Nephrology), DM (Nephrology)', 'dr.mani.jpeg')">
+                    <img src="dr.mani.jpeg" alt="Dr. Mani" class="doctor-image" onerror="this.src='https://via.placeholder.com/300x200?text=Dr.+Mani'">
+                    <div class="doctor-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>Dr. Mani</h3>
+                    <p class="doctor-specialty">Nephrology</p>
+                    <p class="doctor-qualifications">MBBS, MD (Nephrology), DM (Nephrology)</p>
+                    <p class="doctor-room">Room 4</p>
+                </div>
+                <div class="doctor-card" onclick="showDoctorModal('Dr. Sabari', 'Orthopedic', 'MBBS, MS (Orthopedics), MCh (Orthopedics)', 'dr.sabari.jpeg')">
+                    <img src="dr.sabari.jpeg" alt="Dr. Sabari" class="doctor-image" onerror="this.src='https://via.placeholder.com/300x200?text=Dr.+Sabari'">
+                    <div class="doctor-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Dr. Sabari</h3>
+                    <p class="doctor-specialty">Orthopedic</p>
+                    <p class="doctor-qualifications">MBBS, MS (Orthopedics), MCh (Orthopedics)</p>
+                    <p class="doctor-room">Room 5</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about-content">
+                <div class="about-clinic">
+                    <h3>MediToken Clinic</h3>
+                    <p>MediToken is a modern clinical token management system designed to streamline patient flow and improve healthcare delivery. Our clinic is committed to providing high-quality medical care with a focus on efficiency and patient satisfaction.</p>
+                    <p><strong>Address:</strong> 123 Medical Street, Health City, HC 12345</p>
+                    <p><strong>Phone:</strong> +91 98435 93154</p>
+                    <p><strong>Email:</strong> info@meditoken.com</p>
+                    <p><strong>Hours:</strong> 6.00 to 10.00 pm</p>
+                </div>
+                <div class="about-doctors">
+                    <h3>Our Expert Doctors</h3>
+                    <p>Our team of experienced doctors specializes in various medical fields, ensuring comprehensive care for all our patients. Each doctor brings years of expertise and dedication to patient health.</p>
+                    <ul>
+                        <li><strong>Dr. Mathivanan</strong> - General Physician with 15+ years experience</li>
+                        <li><strong>Dr. Sanjjay</strong> - Cardiology specialist with advanced certifications</li>
+                        <li><strong>Dr. Vasantharaj</strong> - Neurology expert with DM qualification</li>
+                        <li><strong>Dr. Mani</strong> - Nephrology specialist with extensive experience</li>
+                        <li><strong>Dr. Sabari</strong> - Orthopedic surgeon with MCh qualification</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container" style="padding: 20px 0; text-align: center;">
+            <p style="color: var(--dark-gray);">&copy; 2026 MediToken. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-btn" id="chatbotBtn">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chatbot-modal" id="chatbotModal">
+            <div class="chatbot-header">
+                <h3><i class="fas fa-robot"></i> MediToken Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot-message">
+                    <i class="fas fa-robot"></i> Hello! I'm the MediToken assistant. How can I help you today? You can ask me about our doctors, clinic timings, address, contact information, or login details.
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message...">
+                <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.1s';
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.token-card, .stat-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        function getTokenNumber(token) {
+            return parseInt((token || '').replace(/\D/g, ''), 10) || 0;
+        }
+
+        function resetDailyTokens() {
+            const today = new Date().toISOString().split('T')[0];
+            const savedDay = localStorage.getItem('tokenDay');
+            if (savedDay !== today) {
+                localStorage.setItem('tokenDay', today);
+                localStorage.setItem('patientsList', JSON.stringify([]));
+                localStorage.setItem('tokenCounter', '0');
+                localStorage.removeItem('lastCallTimestamp');
+            }
+        }
+
+// Load and render dynamic tokens
+        function loadTokens() {
+            const patients = JSON.parse(localStorage.getItem('patientsList') || '[]');
+            const tokenGrid = document.getElementById('tokenGrid');
+            tokenGrid.innerHTML = '';
+
+            // Doctor mapping
+            const doctors = [
+                {name: 'Dr. Mathivanan', specialty: 'General Physician', icon: 'fa-user-md', room: '1'},
+                {name: 'Dr. Sanjjay', specialty: 'Cardiology', icon: 'fa-heartbeat', room: '2'},
+                {name: 'Dr. Vasantharaj', specialty: 'Neurology', icon: 'fa-brain', room: '3'},
+                {name: 'Dr. Mani', specialty: 'Nephrology', icon: 'fa-pills', room: '4'},
+                {name: 'Dr. Sabari', specialty: 'Orthopedic', icon: 'fa-bone', room: '5'}
+            ];
+
+            if (!patients.length) {
+                tokenGrid.innerHTML = '<div style="color: var(--gray); padding: 2rem; text-align: center;">No tokens registered yet. Please add a new token to start the live dashboard.</div>';
+                return;
+            }
+
+            const sortedPatients = [...patients].sort((a, b) => getTokenNumber(a.token) - getTokenNumber(b.token));
+
+            // Group patients by doctor
+            sortedPatients.forEach((patient) => {
+                const doctorName = patient.doctor?.name || patient.doctorName || 'Not Assigned';
+                const doctor = doctors.find(d => d.name === doctorName) || {name: doctorName, specialty: 'General', icon: 'fa-user-md', room: '-'};
+                
+                const statuses = ['waiting', 'calling', 'completed'];
+                const status = patient.status || 'waiting';
+
+                const tokenCard = document.createElement('div');
+                tokenCard.className = 'token-card animate';
+                tokenCard.innerHTML = `
+                    <div class="token-header">
+                        <div class="token-number">${patient.token}</div>
+                        <span class="status ${status}">${status.charAt(0).toUpperCase() + status.slice(1)}</span>
+                    </div>
+                    <div class="patient-info">
+                        <h4>${doctor.name}</h4>
+                        <div class="specialty-box">
+                            <i class="fas ${doctor.icon}"></i>
+                            <span>${doctor.specialty}</span>
+                        </div>
+                        <div class="patient-details">
+                            Room ${doctor.room}
+                        </div>
+                        <div class="patient-details">
+                            Patient: ${patient.name} | Age: ${patient.age}
+                        </div>
+                        ${patient.bodyCondition ? `<div class="patient-details"><strong>Condition:</strong> ${patient.bodyCondition}</div>` : ''}
+                    </div>
+                `;
+
+                // Add click handler for printing token
+                tokenCard.addEventListener('click', () => {
+                    const printWindow = window.open('', 'PRINT', 'height=600,width=800');
+                    printWindow.document.write(`
+                        <html><head><title>Token - MediToken</title>
+                        <style>
+                            body { font-family: 'Poppins', sans-serif; padding: 40px; }
+                            h1 { text-align: center; color: #1e3a8a; }
+                            p { margin: 0.5rem 0; }
+                            .sheet { border: 1px solid #1e3a8a; border-radius: 16px; padding: 24px; }
+                            .sheet-header { text-align: center; margin-bottom: 16px; }
+                            .sheet-header p { margin: 0; color: #334155; }
+                            .details { margin-top: 1rem; }
+                            .details p { font-size: 1rem; }
+                        </style>
+                        </head><body>
+                        <div class="sheet">
+                            <div class="sheet-header">
+                                <h1>MediToken</h1>
+                                <p>Contact Us: +91 98435 93154</p>
+                                <p>123 Medical Street, Health City, HC 12345</p>
+                            </div>
+                            <div class="details">
+                                <p><strong>Name:</strong> ${patient.name}</p>
+                                <p><strong>Age:</strong> ${patient.age}</p>
+                                <p><strong>Token:</strong> ${patient.token}</p>
+                                <p><strong>Doctor:</strong> ${doctorName}</p>
+                            </div>
+                        </div>
+                        </body></html>
+                    `);
+                    printWindow.document.close();
+                    printWindow.focus();
+                    printWindow.print();
+                    printWindow.close();
+                });
+
+                tokenGrid.appendChild(tokenCard);
+            });
+
+            // Re-observe new cards
+            document.querySelectorAll('.token-card').forEach(el => observer.observe(el));
+        }
+
+        // Update stats dynamically
+        function updateStats() {
+            const patients = JSON.parse(localStorage.getItem('patientsList') || '[]');
+            const todayTokens = patients.filter(p => {
+                const patientDate = new Date(p.timestamp).toDateString();
+                const today = new Date().toDateString();
+                return patientDate === today;
+            }).length;
+            
+            document.getElementById('todayTokens').textContent = todayTokens;
+            document.getElementById('patientsServed').textContent = patients.length;
+        }
+
+        // Initial load
+        resetDailyTokens();
+        loadTokens();
+        updateStats();
+
+        // Reload every 10s for real-time
+        setInterval(() => {
+            loadTokens();
+            // Auto-clear completed patients after 30 seconds
+            const patients = JSON.parse(localStorage.getItem('patientsList') || '[]');
+            const now = Date.now();
+            const updatedPatients = patients.filter(patient => {
+                if (patient.status === 'completed') {
+                    const completedTime = new Date(patient.timestamp).getTime();
+                    return (now - completedTime) < 30000; // Keep for 30 seconds
+                }
+                return true;
+            });
+            if (updatedPatients.length !== patients.length) {
+                localStorage.setItem('patientsList', JSON.stringify(updatedPatients));
+            }
+        }, 10000);
+
+        // Login form handlers
+        const loginModal = document.getElementById('loginModal');
+        const openLoginBtn = document.getElementById('openLoginBtn');
+        const closeLoginBtn = document.getElementById('closeLoginBtn');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+
+        // Tab switching
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active');
+            registerTab.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        });
+
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('active');
+            loginTab.classList.remove('active');
+            registerForm.style.display = 'block';
+            loginForm.style.display = 'none';
+        });
+
+        openLoginBtn.addEventListener('click', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                // Logout
+                localStorage.removeItem('currentUser');
+                openLoginBtn.innerHTML = '<i class="fas fa-user"></i> Login';
+                openLoginBtn.title = 'Login';
+                openLoginBtn.disabled = false;
+                alert('Logged out successfully!');
+            } else {
+                // Login
+                loginModal.classList.add('active');
+            }
+        });
+
+        closeLoginBtn.addEventListener('click', () => {
+            loginModal.classList.remove('active');
+        });
+
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.classList.remove('active');
+            }
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Get registered users
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                alert(`Welcome back, ${user.name}!`);
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                loginModal.classList.remove('active');
+                loginForm.reset();
+
+                // Update UI to show logged in status
+                openLoginBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                openLoginBtn.title = 'Logout';
+                openLoginBtn.disabled = false;
+            } else {
+                alert('Invalid credentials. Please check your email and password.');
+            }
+        });
+
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const phone = document.getElementById('registerPhone').value;
+
+            // Get existing users
+            const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                alert('User with this email already exists!');
+                return;
+            }
+
+            // Add new user
+            const newUser = { name, email, password, phone };
+            users.push(newUser);
+            localStorage.setItem('registeredUsers', JSON.stringify(users));
+
+            alert('Registration successful! You can now login.');
+            registerForm.reset();
+            
+            // Switch to login tab
+            loginTab.click();
+        });
+
+        // Check if user is already logged in on page load
+        window.addEventListener('load', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                const user = JSON.parse(currentUser);
+                openLoginBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                openLoginBtn.title = 'Logout';
+                openLoginBtn.disabled = false;
+            }
+        });
+
+        const patientListModal = document.getElementById('patientListModal');
+        const closePatientListBtn = document.getElementById('closePatientListBtn');
+        const patientListContainer = document.getElementById('patientListContainer');
+        const doctorModal = document.getElementById('doctorModal');
+        const closeDoctorBtn = document.getElementById('closeDoctorBtn');
+        const doctorButton = document.getElementById('doctorBtn');
+        const callNextBtn = document.getElementById('callNextBtn');
+        const patientListBtn = document.getElementById('patientListBtn');
+        const dashboardPrintBtn = document.getElementById('dashboardPrintBtn');
+
+        function renderPatientList() {
+            const patients = JSON.parse(localStorage.getItem('patientsList') || '[]');
+            if (!patients.length) {
+                patientListContainer.innerHTML = '<p style="color: var(--dark-gray);">No patients found yet.</p>';
+                return;
+            }
+
+            patientListContainer.innerHTML = patients.map(patient => {
+                const doctorName = patient.doctor?.name || patient.doctorName || 'N/A';
+                const status = patient.status || 'waiting';
+                return `
+                    <div style="border: 1px solid rgba(30,58,138,0.15); border-radius: 14px; padding: 1rem; margin-bottom: 1rem; background: #f8fafc;">
+                        <strong>${patient.name}</strong> | Age: ${patient.age} | Doctor: ${doctorName}<br>
+                        Condition: ${patient.bodyCondition || 'N/A'}<br>
+                        Phone: ${patient.phone} | Email: ${patient.email}<br>
+                        Address: ${patient.address}<br>
+                        Token: ${patient.token} | Status: ${status.charAt(0).toUpperCase() + status.slice(1)}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        doctorButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            doctorModal.classList.add('active');
+        });
+
+        closeDoctorBtn.addEventListener('click', () => {
+            doctorModal.classList.remove('active');
+        });
+
+        doctorModal.addEventListener('click', (e) => {
+            if (e.target === doctorModal) {
+                doctorModal.classList.remove('active');
+            }
+        });
+
+        patientListBtn.addEventListener('click', () => {
+            renderPatientList();
+            patientListModal.classList.add('active');
+            document.body.classList.add('modal-open');
+        });
+
+        closePatientListBtn.addEventListener('click', () => {
+            patientListModal.classList.remove('active');
+            document.body.classList.remove('modal-open');
+        });
+
+        patientListModal.addEventListener('click', (e) => {
+            if (e.target === patientListModal) {
+                patientListModal.classList.remove('active');
+                document.body.classList.remove('modal-open');
+            }
+        });
+
+        const nextCallInfo = document.getElementById('nextCallInfo');
+        function updateNextCallInfo() {
+            const lastCall = parseInt(localStorage.getItem('lastCallTimestamp') || '0', 10);
+            const now = Date.now();
+            const diff = now - lastCall;
+            if (!lastCall || diff >= 600000) {
+                nextCallInfo.textContent = 'Next call available now.';
+                callNextBtn.disabled = false;
+            } else {
+                const minutesLeft = Math.ceil((600000 - diff) / 60000);
+                nextCallInfo.textContent = `Next call available in ${minutesLeft} minute(s).`;
+                callNextBtn.disabled = true;
+            }
+        }
+
+        updateNextCallInfo();
+        setInterval(updateNextCallInfo, 1000);
+
+        callNextBtn.addEventListener('click', () => {
+            const lastCall = parseInt(localStorage.getItem('lastCallTimestamp') || '0', 10);
+            const now = Date.now();
+            if (lastCall && now - lastCall < 600000) {
+                const minutesLeft = Math.ceil((600000 - (now - lastCall)) / 60000);
+                alert(`Please wait ${minutesLeft} minute(s) before calling the next patient.`);
+                return;
+            }
+
+            const patients = JSON.parse(localStorage.getItem('patientsList') || '[]');
+            const currentCalling = patients.find(p => p.status === 'calling');
+            if (currentCalling) {
+                currentCalling.status = 'completed';
+            }
+            const waitingPatients = patients.filter(p => p.status === 'waiting');
+            if (!waitingPatients.length) {
+                alert('No waiting patients available for the next call.');
+                localStorage.setItem('patientsList', JSON.stringify(patients));
+                loadTokens();
+                updateNextCallInfo();
+                return;
+            }
+            const nextPatient = waitingPatients.reduce((prev, current) =>
+                getTokenNumber(prev.token) < getTokenNumber(current.token) ? prev : current
+            );
+            nextPatient.status = 'calling';
+            localStorage.setItem('patientsList', JSON.stringify(patients));
+            localStorage.setItem('lastCallTimestamp', now.toString());
+            loadTokens();
+            updateNextCallInfo();
+            alert(`Next call: ${nextPatient.name} to ${nextPatient.doctorName} in Room ${nextPatient.doctor?.room || '-'}.
+Please proceed to the doctor.`);
+        });
+
+        dashboardPrintBtn.addEventListener('click', () => {
+            const patients = JSON.parse(localStorage.getItem('patientsList') || '[]');
+            const currentPatient = patients.find(p => p.status === 'calling') || patients[0];
+            if (!currentPatient) {
+                alert('No patient data available to print.');
+                return;
+            }
+            const printWindow = window.open('', 'PRINT', 'height=600,width=800');
+            printWindow.document.write(`
+                <html><head><title>Token - MediToken</title>
+                <style>
+                    body { font-family: 'Poppins', sans-serif; padding: 40px; }
+                    h1 { text-align: center; color: #1e3a8a; }
+                    p { margin: 0.5rem 0; }
+                    .sheet { border: 1px solid #1e3a8a; border-radius: 16px; padding: 24px; }
+                    .sheet-header { text-align: center; margin-bottom: 16px; }
+                    .sheet-header p { margin: 0; color: #334155; }
+                    .details { margin-top: 1rem; }
+                    .details p { font-size: 1rem; }
+                </style>
+                </head><body>
+                <div class="sheet">
+                    <div class="sheet-header">
+                        <h1>MediToken</h1>
+                        <p>Contact Us: +91 98435 93154</p>
+                        <p>123 Medical Street, Health City, HC 12345</p>
+                    </div>
+                    <div class="details">
+                        <p><strong>Name:</strong> ${currentPatient.name}</p>
+                        <p><strong>Age:</strong> ${currentPatient.age}</p>
+                        <p><strong>Token:</strong> ${currentPatient.token}</p>
+                        <p><strong>Doctor:</strong> ${currentPatient.doctorName}</p>
+                    </div>
+                </div>
+                </body></html>
+            `);
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        });
+
+        // Hamburger menu toggle
+        document.querySelector('.hamburger').addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Controls
+        document.getElementById('newTokenBtn').addEventListener('click', () => {
+            window.location.href = 'patient-details.html';
+        });
+
+        // Password toggle functionality
+        document.querySelectorAll('.toggle-password').forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const input = document.getElementById(targetId);
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.remove('fa-eye');
+                    this.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    this.classList.remove('fa-eye-slash');
+                    this.classList.add('fa-eye');
+                }
+            });
+        });
+
+        // Doctor modal for individual doctor details
+        function showDoctorModal(name, specialty, qualifications, imageUrl) {
+            const doctorDetailModal = document.createElement('div');
+            doctorDetailModal.className = 'doctor-modal active';
+            doctorDetailModal.innerHTML = `
+                <div class="doctor-box" style="max-width: 500px;">
+                    <button class="doctor-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                    <h2><i class="fas fa-user-md" style="margin-right: 0.5rem;"></i>${name}</h2>
+                    
+                    <div style="text-align: center; margin: 1.5rem 0;">
+                        <img src="${imageUrl}" alt="${name}" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--primary-blue);">
+                    </div>
+                    
+                    <div class="doctor-item">
+                        <h3>About ${name}</h3>
+                        <p><strong>Specialty:</strong> ${specialty}</p>
+                        <p><strong>Qualifications:</strong> ${qualifications}</p>
+                        <p><strong>Experience:</strong> 15+ years in medical practice</p>
+                        <p><strong>Consultation Hours:</strong> 6:00 PM - 10:00 PM</p>
+                        <p style="margin-top: 1rem; color: var(--dark-gray); font-size: 0.9rem; border-top: 1px solid #ddd; padding-top: 1rem;">
+                            <i class="fas fa-info-circle"></i> To book a consultation, please visit the "Tokens" section and enter your details.
+                        </p>
+                    </div>
+                </div>
+            `;
+            doctorDetailModal.addEventListener('click', (e) => {
+                if (e.target === doctorDetailModal) {
+                    doctorDetailModal.remove();
+                }
+            });
+            document.body.appendChild(doctorDetailModal);
+        }
+
+        function accessDoctorDashboard(doctorName) {
+            // Store current doctor in localStorage
+            localStorage.setItem('currentDoctor', doctorName.toLowerCase().replace(/\s+/g, ''));
+            // Redirect to doctor dashboard
+            window.location.href = `doctor-dashboard.html?doctor=${doctorName.toLowerCase().replace(/\s+/g, '')}`;
+        }
+
+        // Chatbot functionality
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotModal = document.getElementById('chatbotModal');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+
+        chatbotBtn.addEventListener('click', () => {
+            chatbotModal.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotModal.classList.remove('active');
+        });
+
+        // Close chatbot when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!chatbotModal.contains(e.target) && !chatbotBtn.contains(e.target)) {
+                chatbotModal.classList.remove('active');
+            }
+        });
+
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            messageDiv.innerHTML = `${isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>'} ${message}`;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function getBotResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+
+            // Doctor recommendations
+            if (message.includes('headache') || message.includes('migraine')) {
+                return "For headaches or migraines, I recommend Dr. Vasantharaj, our Neurology specialist. He has extensive experience in treating neurological conditions.";
+            }
+            if (message.includes('heart') || message.includes('cardiac') || message.includes('chest pain')) {
+                return "For heart-related issues, please consult Dr. Sanjjay, our Cardiology specialist. He specializes in cardiovascular diseases.";
+            }
+            if (message.includes('bone') || message.includes('joint') || message.includes('fracture') || message.includes('bone pain')) {
+                return "For orthopedic issues, Dr. Sabari is our expert. She specializes in bone and joint problems.";
+            }
+            if (message.includes('kidney') || message.includes('urine') || message.includes('nephro') || message.includes('kidney problem')) {
+                return "For kidney-related concerns, Dr. Mani is our Nephrology specialist with advanced qualifications.";
+            }
+            if (message.includes('general') || message.includes('fever') || message.includes('cold') || message.includes('consult for fever')) {
+                return "For general health issues or fever, Dr. Mathivanan is our experienced General Physician.";
+            }
+            if (message.includes('brain') || message.includes('neurology')) {
+                return "For brain or neurological issues, Dr. Vasantharaj is our Neurology specialist.";
+            }
+            if (message.includes('skin') || message.includes('allergy') || message.includes('skin allergy')) {
+                return "For skin allergies or dermatological issues, please consult Dr. Mathivanan, our General Physician, who can provide appropriate treatment.";
+            }
+
+            // Clinic information
+            if (message.includes('timing') || message.includes('hours') || message.includes('open') || message.includes('clinic timings')) {
+                return "Our clinic is open from 6.00 to 10.00 pm daily. We provide evening consultations for your convenience.";
+            }
+            if (message.includes('address') || message.includes('location')) {
+                return "Our clinic is located at 123 Medical Street, Health City, HC 12345. We're easily accessible and have parking facilities.";
+            }
+            if (message.includes('contact') || message.includes('phone') || message.includes('email')) {
+                return "You can contact us at: Phone: +91 98435 93154, Email: info@meditoken.com. We're here to help!";
+            }
+            if (message.includes('login') || message.includes('register') || message.includes('account')) {
+                return "To access the patient dashboard and manage tokens, please use the Login button in the navigation. You can register for a new account or login with existing credentials.";
+            }
+            if (message.includes('token') || message.includes('appointment') || message.includes('book an appointment') || message.includes('can i book')) {
+                return "You can generate a token for your appointment. Visit the Tokens page to get started. Our token system ensures fair queuing.";
+            }
+            if (message.includes('available today') || message.includes('doctor available')) {
+                return "Our doctors are available during clinic hours (6:00 PM - 10:00 PM). Please check the live dashboard for current status and queue.";
+            }
+            if (message.includes('waiting time') || message.includes('how long')) {
+                return "Waiting time varies based on patient load. Check the live dashboard for current queue status and estimated waiting time.";
+            }
+            if (message.includes('my token number') || message.includes('what is my token')) {
+                return "To check your token number, please visit the Tokens page or check the live dashboard after generating your token.";
+            }
+            if (message.includes('patients before me') || message.includes('how many before')) {
+                return "You can see the current queue on the live dashboard. Your position depends on your token number and current patient being served.";
+            }
+            if (message.includes('when will my turn') || message.includes('my turn come')) {
+                return "Your turn depends on the current patient being served. Check the live dashboard for real-time updates on queue status.";
+            }
+            if (message.includes('token active') || message.includes('is my token')) {
+                return "Your token is active once generated. Check the live dashboard to see if it's being called or your position in queue.";
+            }
+
+            // Doctors list
+            if (message.includes('doctors') || message.includes('specialist') || message.includes('which doctor')) {
+                return "Our expert doctors are: Dr. Mathivanan (General Physician), Dr. Sanjjay (Cardiology), Dr. Vasantharaj (Neurology), Dr. Mani (Nephrology), and Dr. Sabari (Orthopedic). Click on 'Doctors' in the navigation to learn more.";
+            }
+
+            // Default responses
+            if (message.includes('hello') || message.includes('hi') || message.includes('hey')) {
+                return "Hello! Welcome to MediToken. How can I assist you today?";
+            }
+            if (message.includes('thank') || message.includes('thanks')) {
+                return "You're welcome! If you have any other questions about our clinic, doctors, or services, feel free to ask.";
+            }
+
+            return "I'm here to help with information about our doctors, clinic timings, address, contact details, and login procedures. Could you please rephrase your question?";
+        }
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, true);
+            chatbotInput.value = '';
+
+            setTimeout(() => {
+                const response = getBotResponse(message);
+                addMessage(response);
+            }, 500);
+        }
+
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
+

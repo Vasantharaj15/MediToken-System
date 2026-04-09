@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MediToken</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --secondary-blue: #3b82f6;
+            --white: #ffffff;
+            --dark-gray: #334155;
+            --shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #eff6ff;
+            color: var(--dark-gray);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        .button-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border-radius: 0;
+            background: none;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        .button-link:hover {
+            transform: none;
+            color: var(--primary-blue);
+        }
+        .contact-card {
+            margin-top: 3rem;
+            padding: 2rem;
+            border-radius: 24px;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+        .contact-card h1 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        .contact-card p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .contact-box {
+            background: #eff6ff;
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: inset 0 0 0 1px rgba(59,130,246,0.1);
+        }
+        .contact-box h3 {
+            margin-bottom: 0.75rem;
+            color: var(--primary-blue);
+            font-size: 1.05rem;
+        }
+        .contact-box p {
+            margin-bottom: 0.4rem;
+        }
+        .contact-box a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0;
+            border-radius: 0;
+            background: none;
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .social-links img {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <a href="index.html" class="logo"><i class="fas fa-stethoscope"></i>MediToken</a>
+            <a href="index.html" class="button-link"><i class="fas fa-home"></i>Back Home</a>
+        </header>
+
+        <article class="contact-card">
+            <h1>Contact Us</h1>
+            <p>If you need support or have questions about MediToken, reach out to us and our team will respond promptly.</p>
+            <div class="contact-info">
+                <div class="contact-box">
+                    <h3>Phone</h3>
+                    <p><a href="tel:+919843593154">+91 98435 93154</a></p>
+                </div>
+                <div class="contact-box">
+                    <h3>Email</h3>
+                    <p><a href="mailto:support@meditoken.com">support@meditoken.com</a></p>
+                </div>
+                <div class="contact-box">
+                    <h3>Address</h3>
+                    <p>123 Medical Street</p>
+                    <p>Health City, HC 12345</p>
+                </div>
+            </div>
+
+            <div class="social-links">
+                <a href="#"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook">Facebook</a>
+                <a href="#"><img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram">Instagram</a>
+                <a href="#"><img src="https://img.icons8.com/color/48/000000/whatsapp.png" alt="WhatsApp">WhatsApp</a>
+            </div>
+        </article>
+    </div>
+</body>
+</html>
